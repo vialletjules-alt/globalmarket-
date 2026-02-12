@@ -32,7 +32,7 @@ export function WhoWeWorkWith() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, ease: 'easeOut' }}
                     viewport={{ once: true }}>
-                    <Card className='h-full rounded-xl border-emerald-100 shadow-sm transition-shadow hover:shadow-md'>
+                    <Card className='glass popup h-full rounded-xl border-emerald-100/50 bg-white/70 shadow-sm backdrop-blur-md transition-shadow hover:shadow-md'>
                         {' '}
                         {/* Rounded-xl */}
                         <CardHeader>
@@ -98,19 +98,25 @@ export function WhoWeWorkWith() {
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
+                    transition={{ duration: 0.5, ease: 'easeOut', delay: 0.1 }}
                     viewport={{ once: true }}>
-                    <Card className='h-full rounded-xl border-emerald-100 shadow-sm transition-shadow hover:shadow-md'>
+                    <Card className='glass popup h-full rounded-xl border-emerald-100/50 bg-white/70 shadow-sm backdrop-blur-md transition-shadow hover:shadow-md'>
+                        {' '}
+                        {/* Rounded-xl */}
                         <CardHeader>
                             <CardTitle className='text-lg font-semibold text-emerald-900 md:text-xl'>
+                                {' '}
+                                {/* Smaller */}
                                 Ethiopian Exporters
                             </CardTitle>
                         </CardHeader>
                         <CardContent className='space-y-4 text-gray-700'>
-                            <p className='font-medium text-gray-800'>Get introduced to serious international buyers.</p>
+                            <p className='font-medium text-gray-800'>
+                                Access international buyers with full professional support.
+                            </p>
                             <p className='text-sm text-gray-600'>
-                                Focus on production while we handle buyer qualification, requirement alignment, and deal
-                                coordination.
+                                We bring qualified buyers directly to your door with complete transparency on
+                                requirements and expectations.
                             </p>
 
                             <div className='pt-2'>
@@ -119,36 +125,36 @@ export function WhoWeWorkWith() {
                                     <li className='flex items-start'>
                                         <span className='mr-2 text-emerald-600'>✓</span>
                                         <span>
-                                            <strong>Qualified Buyer Introductions</strong> – Only serious buyers with
-                                            verified requirements and capacity.
+                                            <strong>Qualified Buyer Inquiries Only</strong> – We pre-qualify every buyer
+                                            before introducing them to you.
                                         </span>
                                     </li>
                                     <li className='flex items-start'>
                                         <span className='mr-2 text-emerald-600'>✓</span>
                                         <span>
-                                            <strong>Clear Buyer Requirements Upfront</strong> – No guesswork. Know
-                                            exactly what buyers need before engagement.
+                                            <strong>Clear Specifications Upfront</strong> – No wasted time on mismatched
+                                            expectations.
                                         </span>
                                     </li>
                                     <li className='flex items-start'>
                                         <span className='mr-2 text-emerald-600'>✓</span>
                                         <span>
-                                            <strong>Export Process & Compliance Support</strong> – Guidance on
-                                            documentation, labeling, and shipping requirements.
+                                            <strong>Quality Standard Guidance</strong> – Understand exactly what
+                                            international buyers require.
                                         </span>
                                     </li>
                                     <li className='flex items-start'>
                                         <span className='mr-2 text-emerald-600'>✓</span>
                                         <span>
-                                            <strong>Built for Long-Term Trade</strong> – We prioritize sustainable
-                                            relationships over one-time transactions.
+                                            <strong>Trade Documentation Support</strong> – Assistance with export
+                                            paperwork and compliance.
                                         </span>
                                     </li>
                                     <li className='flex items-start'>
                                         <span className='mr-2 text-emerald-600'>✓</span>
                                         <span>
-                                            <strong>No Commission on Future Deals</strong> – After the first successful
-                                            introduction, you own the relationship.
+                                            <strong>Long-term Relationship Building</strong> – We help you grow with
+                                            repeat buyers.
                                         </span>
                                     </li>
                                 </ul>

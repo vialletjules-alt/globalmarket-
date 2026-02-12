@@ -2,136 +2,135 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+import { motion, useScroll, useTransform } from 'framer-motion';
+
 export function TheProcess() {
-    const fullTitle = 'The Process';
-    const [displayedTitle, setDisplayedTitle] = useState('');
-    const [isDeleting, setIsDeleting] = useState(false);
-    const indexRef = useRef(0);
-    const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-    // Infinite typewriter: type -> pause -> delete -> pause -> repeat
-    useEffect(() => {
-        const type = () => {
-            const i = indexRef.current;
-
-            if (!isDeleting) {
-                if (i < fullTitle.length) {
-                    setDisplayedTitle((prev) => prev + fullTitle.charAt(i));
-                    indexRef.current = i + 1;
-                    timeoutRef.current = setTimeout(type, 90);
-                } else {
-                    timeoutRef.current = setTimeout(() => setIsDeleting(true), 1500);
-                }
-            } else {
-                if (i > 0) {
-                    setDisplayedTitle(fullTitle.substring(0, i - 1));
-                    indexRef.current = i - 1;
-                    timeoutRef.current = setTimeout(type, 60);
-                } else {
-                    setIsDeleting(false);
-                    timeoutRef.current = setTimeout(type, 800);
-                }
-            }
-        };
-
-        type();
-
-        return () => {
-            if (timeoutRef.current) clearTimeout(timeoutRef.current);
-        };
-    }, [isDeleting, fullTitle]);
+    const containerRef = useRef<HTMLDivElement>(null);
+    const { scrollYProgress } = useScroll({
+        target: containerRef,
+        offset: ['start end', 'end start']
+    });
 
     const steps = [
         {
-            number: 1,
-            title: 'Submit Request',
-            text: 'Share your product needs, specs, and target delivery window.'
+            number: '01',
+            title: 'Submit',
+            subtitle: 'Request',
+            description: 'Share your product needs, specifications, and target delivery window.'
         },
         {
-            number: 2,
-            title: 'We Source & Verify',
-            text: 'We match you with vetted exporters and verify quality & certifications.'
+            number: '02',
+            title: 'Match',
+            subtitle: 'Supplier',
+            description: 'We identify verified exporters from our vetted Ethiopian network.'
         },
         {
-            number: 3,
-            title: 'Deal & Logistics',
-            text: 'We coordinate pricing, contracts, and logistics through a single point of contact.'
+            number: '03',
+            title: 'Verify',
+            subtitle: 'Quality',
+            description: 'Rigorous inspection and certification before shipment approval.'
         },
         {
-            number: 4,
-            title: 'Delivery & Support',
-            text: 'You receive shipments with tracking, documents, and ongoing support for next orders.'
+            number: '04',
+            title: 'Ship &',
+            subtitle: 'Deliver',
+            description: 'End-to-end logistics support with real-time tracking.'
         }
     ];
 
     return (
-        <section className='mx-auto max-w-6xl px-4 py-20'>
-            {/* Title with looping typewriter */}
-            <div className='mb-12 text-center'>
-                <h2 className='mb-4 text-3xl font-bold tracking-tight text-emerald-950 md:text-4xl'>
-                    {displayedTitle}
-                    <span className='ml-1 inline-block h-8 w-0.5 translate-y-1 animate-pulse bg-emerald-600' />
-                </h2>
-                <p className='mx-auto max-w-xl text-base text-gray-600 md:text-lg'>
-                    Your clear path from first inquiry to delivered shipment, explained in four simple steps.
-                </p>
-            </div>
+        <section id='process' ref={containerRef} className='relative w-full py-32' style={{ background: '#FAFAF8' }}>
+            {/* Header */}
+            <div className='mx-auto max-w-7xl px-6'>
+                <div className='mb-16'>
+                    <span className='text-sm font-medium tracking-[0.2em] text-[#7A8B69] uppercase'>The Journey</span>
+                    <h2 className='mt-4 text-4xl leading-tight font-light text-gray-900 md:text-5xl'>
+                        From inquiry to <span className='font-medium'>delivery</span>,<br />
+                        four clear steps.
+                    </h2>
+                </div>
 
-            {/* Background wrapper (for optional image later) */}
-            <div className='relative'>
-                {/* Optional background image/GIF
-        <div
-          className="pointer-events-none absolute inset-0 rounded-3xl opacity-15"
-          style={{
-            backgroundImage: "url('/process-bg.jpg')",
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        />
-        */}
+                {/* Timeline */}
+                <div className='relative'>
+                    {/* Progress line */}
+                    <motion.div
+                        className='absolute top-[60px] right-0 left-0 h-px bg-gray-200'
+                        style={{ width: '100%' }}>
+                        <motion.div
+                            className='h-full bg-[#7A8B69]'
+                            style={{ width: useTransform(scrollYProgress, [0, 1], ['0%', '100%']) }}
+                        />
+                    </motion.div>
 
-                {/* Main card */}
-                <div className='relative rounded-2xl border border-emerald-100 bg-white/95 p-6 shadow-lg md:p-8'>
-                    {/* Steps + timeline in one grid so centers line up */}
-                    <div className='grid gap-6 md:grid-cols-4'>
-                        {steps.map((step) => (
-                            <div key={step.number} className='flex flex-col items-center'>
-                                {/* Step content */}
-                                <div className='group rounded-xl p-4 text-center transition-all duration-200 hover:-translate-y-1 hover:bg-emerald-50/40 hover:shadow-md'>
-                                    <div
-                                        className='mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-xl font-bold text-emerald-700 shadow-sm transition-transform duration-200 group-hover:scale-105'
-                                        aria-hidden='true'>
-                                        {step.number}
+                    {/* Steps grid */}
+                    <div className='grid grid-cols-1 gap-16 md:grid-cols-4'>
+                        {steps.map((step, index) => (
+                            <motion.div
+                                key={step.number}
+                                className='group flex flex-col'
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5, delay: index * 0.1 }}
+                                viewport={{ once: true }}>
+                                {/* Step number with relief/geomorphism effect */}
+                                <div className='mb-6 flex items-center'>
+                                    <div className='relative'>
+                                        {/* Background relief shape */}
+                                        <div
+                                            className='absolute inset-0 rounded-lg opacity-20 transition-transform duration-500 group-hover:scale-105'
+                                            style={{
+                                                background:
+                                                    'linear-gradient(135deg, #d4c4a8 0%, #e8dcc8 50%, #f5f0e6 100%)',
+                                                transform: 'translateY(4px)',
+                                                boxShadow:
+                                                    'inset 0 -4px 8px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.1)'
+                                            }}
+                                        />
+                                        {/* Number with embossed relief effect */}
+                                        <span
+                                            className='relative z-10 block px-4 py-2 font-sans text-[5rem] leading-none font-light text-transparent transition-all duration-300 group-hover:-translate-y-1 group-hover:scale-110'
+                                            style={{
+                                                fontFamily: 'system-ui, sans-serif',
+                                                background:
+                                                    'linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 50%, #0a0a0a 100%)',
+                                                WebkitBackgroundClip: 'text',
+                                                WebkitTextFillColor: 'transparent',
+                                                textShadow: `
+                                                    0 1px 0 rgba(255,255,255,0.15),
+                                                    0 2px 0 rgba(255,255,255,0.1),
+                                                    0 -1px 0 rgba(0,0,0,0.1),
+                                                    0 -2px 0 rgba(0,0,0,0.2),
+                                                    0 4px 8px rgba(0,0,0,0.15),
+                                                    inset 0 2px 4px rgba(255,255,255,0.1),
+                                                    inset 0 -2px 4px rgba(0,0,0,0.1)
+                                                `,
+                                                filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.2))'
+                                            }}>
+                                            {step.number}
+                                        </span>
                                     </div>
-                                    <h3 className='mb-2 text-lg font-semibold text-gray-900'>{step.title}</h3>
-                                    <p className='text-sm text-gray-600'>{step.text}</p>
                                 </div>
 
-                                {/* Dot directly under this step */}
-                                <div className='mt-6 flex w-full items-center justify-center'>
-                                    <div className='h-4 w-4 rounded-full bg-emerald-600 shadow-sm shadow-emerald-500/40' />
-                                </div>
-                            </div>
+                                {/* Title */}
+                                <h3 className='mb-2 text-xl font-medium text-gray-900'>{step.title}</h3>
+                                <h3 className='mb-4 text-xl font-light text-gray-900'>{step.subtitle}</h3>
+
+                                {/* Description */}
+                                <p className='text-base leading-relaxed font-light text-gray-500'>{step.description}</p>
+                            </motion.div>
                         ))}
                     </div>
-
-                    {/* Connecting line behind dots (desktop only) */}
-                    <div className='relative -mt-4.5 hidden md:block'>
-                        <div className='absolute top-1/2 right-8 left-8 h-px -translate-y-1/2 bg-linear-to-r from-emerald-200 via-emerald-300 to-emerald-200' />
-                    </div>
                 </div>
-            </div>
 
-            {/* CTA */}
-            <div className='mt-10 text-center'>
-                <a
-                    href='#book-meeting'
-                    className='inline-flex items-center rounded-full bg-[#0F3D2E] px-10 py-3 text-base font-medium text-white transition-transform duration-200 hover:scale-105 hover:bg-[#115140]'>
-                    Start Step 1 Today →
-                </a>
-                <p className='mt-3 text-xs text-gray-500 md:text-sm'>
-                    Typical end‑to‑end delivery window: 15–30 days, depending on product and route.
-                </p>
+                {/* CTA */}
+                <div className='mt-24 text-center'>
+                    <a
+                        href='#contact'
+                        className='inline-flex items-center gap-3 rounded-full bg-gray-900 px-10 py-4 text-sm font-medium text-[#FAFAF8] transition-all duration-300 hover:gap-4 hover:bg-[#7A8B69]'>
+                        Start Your Shipment
+                        <span>→</span>
+                    </a>
+                </div>
             </div>
         </section>
     );

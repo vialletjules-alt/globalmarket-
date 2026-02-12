@@ -1,20 +1,21 @@
-// src/app/page.tsx
 import { ContactSection } from './ContactSection';
+import Footer from './Footer';
 import { HeroSection } from './HeroSection';
 import { HowItWorks } from './HowItWorks';
 import { TheProcess } from './TheProcess';
+import { WhoWeAre } from './WhoWeAre';
 import { WhoWeWorkWith } from './WhoWeWorkWith';
 
 export default function Home() {
     return (
-        <main className='pt-14'>
-            {' '}
-            {/* ← Changed from pt-16 to pt-14 to match h-14 navbar */}
+        <main className='min-h-screen bg-[#FAFAF8]'>
             <HeroSection />
-            <TheProcess />
-            <WhoWeWorkWith />
             <HowItWorks />
+            <WhoWeAre />
+            <WhoWeWorkWith />
+            <TheProcess />
             <ContactSection />
+            <Footer />
         </main>
     );
 }

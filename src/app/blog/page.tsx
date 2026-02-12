@@ -121,8 +121,8 @@ European and North American markets show strong demand for certified organic Eth
                         </button>
                     ))}
                 </div>
-                {/* Featured Post */}
-                <div className='mb-4 overflow-hidden rounded-lg bg-linear-to-r from-green-900 to-green-700'>
+                {/* Featured Post with glassmorphism */}
+                <div className='glass-dark mb-4 overflow-hidden rounded-lg bg-green-900/60 backdrop-blur-md'>
                     {' '}
                     {/* Changed to rounded-lg */}
                     <div className='p-4 text-white md:p-6'>

@@ -18,7 +18,7 @@ interface BlogCardProps {
 export default function BlogCard({ post }: BlogCardProps) {
     return (
         <Link href={`/Blog/${post.slug}`}>
-            <div className='group h-full overflow-hidden rounded-2xl bg-white shadow-lg transition-all duration-300 hover:shadow-xl'>
+            <div className='group glass popup h-full overflow-hidden rounded-2xl bg-white/70 shadow-lg backdrop-blur-md transition-all duration-300 hover:shadow-xl'>
                 {/* Category Badge */}
                 <div className='px-6 pt-6'>
                     <span className='inline-block rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800'>

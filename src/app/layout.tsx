@@ -1,13 +1,24 @@
 // src/app/layout.tsx
 'use client';
 
-// Add this since we need to use hooks
+import { useEffect } from 'react';
+
 import { usePathname } from 'next/navigation';
 
 import { Footer } from '@/components/shared/Footer';
 import Navbar from '@/components/shared/Navbar';
 
 import './globals.css';
+
+// src/app/layout.tsx
+
+// src/app/layout.tsx
+
+// src/app/layout.tsx
+
+// src/app/layout.tsx
+
+// src/app/layout.tsx
 
 // src/app/layout.tsx
 
